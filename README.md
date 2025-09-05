@@ -1,50 +1,56 @@
-# Welcome to your Expo app 👋
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+# Openfort Expo Starter
 
-## Get started
+This is minimal installation of the Openfort SDK for React Native, using Expo.
+Check the full guide [in the documentation](https://www.openfort.io/docs/products/embedded-wallet/react-native)
 
-1. Install dependencies
+## Setup
 
-   ```bash
-   npm install
+1. Clone this repository and open it in your terminal. 
+  ```sh
+  git clone https://github.com/acethecreator/react-native-with-openfort.git
+  ```
+
+2. Install dependencies
+  ```sh
+  npm i 
+  ```
+
+3. Configure an app client in your [Dashboard](https://dashboard.openfort.io/api-keys), and add your Openfort keys in `app.json`
+
+   ```json
+   ...
+    "extra": {
+      "openfortPublishableKey": "<your-openfort-publishable-key>",
+      "openfortShieldPublishableKey": "<your-shield-publishable-key>",
+      // the encryption key should only be hardcoded and used in the client when using password/passkey based recovery methods.
+      "openfortShieldEncryptionKey": "<your-shield-encryption-key>"
+    }
+   ...
    ```
 
-2. Start the app
+4. Configure your application identifier in `app.json`. This should match the bundle identifier for your app in the app store.
 
-   ```bash
-   npx expo start
+   ```json
+   ...
+    "ios": {
+      "bundleIdentifier": "com.example.myapp"
+    },
+    "android": {
+      "package": "com.example.myapp"
+    }
+   ...
    ```
 
-In the output, you'll find options to open the app in a
+## Run the app
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+```sh
+# expo go
+npm run start
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+# ios
+npm run ios
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+# android
+npm run android
 ```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.

@@ -1,15 +1,16 @@
 import { useOpenfort, useWallets } from "@openfort/react-native";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { Alert, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { NumberPreview } from "../../../components/Numbers";
 
-export default function Index() {
+export default function Game() {
   const { user } = useOpenfort();
   const [gameNumbers] = useState([7, 23, 91, 45, 8]);
   const { activeWallet } = useWallets();
 
   const handleNumberSelect = (isCorrect: boolean) => {
+    handleNftMint();
     if (isCorrect) {
       Alert.alert("🎉 Hurray!", "You found the correct number!");
     } else {
@@ -20,6 +21,42 @@ export default function Index() {
     }
   };
 
+  const handleNftMint = useCallback(async () => {
+    try {
+      if (!activeWallet) {
+        alert("No active wallet selected");
+        return;
+      }
+
+      // const response = await fetch("http://127.0.0.1:3110/api/mint", {
+      //   method: "POST",
+      //   headers: {
+      //     "Content-Type": "application/json",
+      //   },
+      //   body: JSON.stringify({
+      //     player: user?.id,
+      //     address: activeWallet.address,
+      //   }),
+      // });
+      // const data = await response.json();
+      // if (!data.success || !data.tx) {
+      //   alert("Failed to create transaction intent");
+      // }
+
+      // console.log(data);
+      const messageToSign = `0x5d1a481ad1ea8efa97b06e36e91ba2d1c4982067e0551faebff13af4cd8ae03e`;
+
+      const provider = await activeWallet.getProvider();
+
+      const signature = await provider.request({
+        method: "personal_sign",
+        params: [messageToSign, activeWallet.address],
+      });
+      console.log("Signature:", signature);
+    } catch (error) {
+      console.log(error);
+    }
+  }, [activeWallet, user?.id]);
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.content}>

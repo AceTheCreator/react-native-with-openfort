@@ -9,14 +9,21 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.openfort.luckyN"
     },
     "android": {
+      "package": "com.openfort.luckyN",
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true
+    },
+    "extra": {
+      "openfortPublishableKey": "pk_test_6cb7f680-96e0-5ddc-9598-d0ffc37fe027",
+      "openfortShieldPublishableKey": "62fad8b8-e8b9-44de-9a2b-0201d2dc0300",
+      "openfortShieldEncryptionKey": "AqBB9mOejrEQ3rK+VtmgnVvRTIbwxnZgBO7VSdV/AF32"
     },
     "web": {
       "bundler": "metro",
@@ -25,6 +32,8 @@
     },
     "plugins": [
       "expo-router",
+      "expo-secure-store",
+      "expo-apple-authentication",
       [
         "expo-splash-screen",
         {
